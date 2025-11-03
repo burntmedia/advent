@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parenting for Faith - Interactive Advent Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app__header">
+      <div>
+        <h1 class="app__title">Interactive Advent Calendar</h1>
+        <p class="app__subtitle">Faith-filled conversations for your family this December.</p>
+      </div>
+      <div class="progress" aria-live="polite">
+        <span id="progress-count">0/24 completed</span>
+        <button class="progress__reset" id="reset-progress" type="button">Reset progress</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="calendar" aria-label="Advent calendar">
+        <div class="calendar__grid" id="calendar-grid">
+          <!-- Calendar tiles injected by script -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="app__footer">
+      <p>Created for Parenting for Faith families &ndash; celebrate hope, joy, love, and peace together.</p>
+    </footer>
+  </div>
+
+  <div class="day-modal" id="day-modal" role="dialog" aria-modal="true" aria-labelledby="day-modal-title" hidden tabindex="-1">
+    <div class="day-modal__content">
+      <button class="day-modal__close" id="close-modal" aria-label="Close day view" type="button">&times;</button>
+      <div class="day-modal__header">
+        <span class="day-modal__day" id="day-modal-title">Day 1</span>
+        <span class="day-modal__theme" id="day-modal-theme"></span>
+      </div>
+      <p class="day-modal__prompt" id="day-modal-prompt"></p>
+      <div class="day-modal__action">
+        <h2>Try this together</h2>
+        <p id="day-modal-action"></p>
+      </div>
+      <div class="day-modal__buttons">
+        <button class="btn btn--primary" id="complete-day" type="button">Mark complete</button>
+        <button class="btn" id="share-day" type="button">Share prompt</button>
+        <button class="btn" id="back-to-calendar" type="button">Back to calendar</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="prompts-data">
+    [
+      { "day": 1, "title": "Hope", "prompt": "Light a candle and chat about how Jesus brings hope when things feel dark.", "action": "Ask everyone to name one hopeful thing they’re looking forward to this season." },
+      { "day": 2, "title": "Joy", "prompt": "Play a favourite song and wonder together how joy feels in your body.", "action": "Take turns sharing a joyful moment from today, no matter how small." },
+      { "day": 3, "title": "Peace", "prompt": "Take three slow breaths and invite God’s peace into your home.", "action": "Create a quiet corner with cushions where anyone can go to pray or pause." },
+      { "day": 4, "title": "Love", "prompt": "Chat about how God’s love reaches every person, no matter what.", "action": "Write a kind note to someone and hide it for them to find." },
+      { "day": 5, "title": "Wonder", "prompt": "Look at the night sky or a picture of stars and marvel at God’s creation.", "action": "Share one thing in creation that makes you go “wow” and thank God for it." },
+      { "day": 6, "title": "Generosity", "prompt": "Talk about a time someone shared with you and how it felt.", "action": "Choose a toy, book, or item to pass on to bless another family." },
+      { "day": 7, "title": "Listening", "prompt": "Read part of the Christmas story and notice what stands out.", "action": "Sit quietly for one minute and ask God if there’s anything He wants to say." },
+      { "day": 8, "title": "Courage", "prompt": "Wonder how Mary felt saying yes to God’s big plan.", "action": "Share one brave thing you could do this week and pray for courage." },
+      { "day": 9, "title": "Kindness", "prompt": "Remember a moment kindness made a difference for you.", "action": "Plan a simple surprise kindness for a neighbour or friend." },
+      { "day": 10, "title": "Gratitude", "prompt": "List five things you’re grateful for today.", "action": "Play a quick gratitude game: name something you’re thankful for from A to Z." },
+      { "day": 11, "title": "Prayer", "prompt": "Chat about ways you can talk to God anytime, anywhere.", "action": "Use your fingers to pray for five people, one for each finger." },
+      { "day": 12, "title": "Celebration", "prompt": "Share what you love most about celebrating Jesus’ birth.", "action": "Have a mini celebration with party hats, silly faces, or a dance." },
+      { "day": 13, "title": "Waiting", "prompt": "Talk about why waiting can be hard and what helps you keep going.", "action": "Make a paper chain counting down the days until Christmas." },
+      { "day": 14, "title": "Family", "prompt": "Wonder who was around the manger that first Christmas.", "action": "Draw or build your own nativity scene using toys or craft supplies." },
+      { "day": 15, "title": "Sharing", "prompt": "Remember a time you spotted God at work and told someone.", "action": "Share a story of God’s goodness with a friend or family member." },
+      { "day": 16, "title": "Comfort", "prompt": "Think about how God is close when we feel sad or worried.", "action": "Make a comfort box with a bible verse, snack, and cosy item." },
+      { "day": 17, "title": "Invitation", "prompt": "Chat about who you could invite to join a Christmas activity.", "action": "Send a message or draw a picture inviting someone along." },
+      { "day": 18, "title": "Light", "prompt": "Switch off the lights and turn on a torch to talk about Jesus the light.", "action": "Decorate your window with stars or lights to brighten the street." },
+      { "day": 19, "title": "Blessing", "prompt": "Bless each other by saying something you love about them.", "action": "Use your hands to make the sign of the cross or gentle touch as you bless." },
+      { "day": 20, "title": "Journey", "prompt": "Imagine travelling with the shepherds or wise men to see Jesus.", "action": "Create a map showing the journey to Bethlehem using chalk or paper." },
+      { "day": 21, "title": "Promise", "prompt": "Talk about promises God has kept in your life.", "action": "Write a promise from God on a star and hang it where you’ll see it." },
+      { "day": 22, "title": "Joyful Noise", "prompt": "Sing or hum a carol and notice how it makes you feel.", "action": "Make simple instruments from household items and start a praise band." },
+      { "day": 23, "title": "Welcome", "prompt": "Wonder how you can make Jesus feel welcome in your home.", "action": "Set an extra place at the table as a reminder that Jesus is with you." },
+      { "day": 24, "title": "Christmas Eve", "prompt": "Read the nativity story and celebrate that Jesus is with us now.", "action": "Pray together, thanking God for the gift of Jesus this Christmas." }
+    ]
+  </template>
+
+  <div class="confetti" id="confetti-container" aria-hidden="true"></div>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>
